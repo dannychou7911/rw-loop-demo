@@ -18,7 +18,7 @@
 - [x] R - Rainbow
 - [x] S - Strawberry
 - [x] T - Tiger
-- [ ] U
+- [x] U - Umbrella
 - [ ] V
 - [ ] W
 - [ ] X
