@@ -6,7 +6,7 @@
 - [x] F - Fish
 - [x] G - Giraffe
 - [x] H - House
-- [ ] I
+- [x] I - Ice
 - [ ] J
 - [ ] K
 - [ ] L
