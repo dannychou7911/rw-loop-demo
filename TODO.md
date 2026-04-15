@@ -23,4 +23,4 @@
 - [x] W - Whale
 - [x] X - Xylophone
 - [x] Y - Yak
-- [ ] Z
+- [x] Z - Zebra
