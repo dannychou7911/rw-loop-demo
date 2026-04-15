@@ -1,5 +1,5 @@
 - [x] A - Apple
-- [ ] B
+- [x] B - Banana
 - [ ] C
 - [ ] D
 - [ ] E
