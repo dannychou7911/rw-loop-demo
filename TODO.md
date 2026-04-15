@@ -10,7 +10,7 @@
 - [x] J - Jellyfish
 - [x] K - Kite
 - [x] L - Lemon
-- [ ] M
+- [x] M - Monkey
 - [ ] N
 - [ ] O
 - [ ] P
