@@ -3,7 +3,7 @@
 - [x] C - Cat
 - [x] D - Dog
 - [x] E - Elephant
-- [ ] F
+- [x] F - Fish
 - [ ] G
 - [ ] H
 - [ ] I
