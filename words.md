@@ -16,3 +16,4 @@ Penguin
 Queen
 Rainbow
 Strawberry
+Tiger

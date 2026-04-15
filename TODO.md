@@ -17,7 +17,7 @@
 - [x] Q - Queen
 - [x] R - Rainbow
 - [x] S - Strawberry
-- [ ] T
+- [x] T - Tiger
 - [ ] U
 - [ ] V
 - [ ] W
