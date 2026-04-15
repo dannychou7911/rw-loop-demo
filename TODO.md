@@ -12,7 +12,7 @@
 - [x] L - Lemon
 - [x] M - Monkey
 - [x] N - Nest
-- [ ] O
+- [x] O - Orange
 - [ ] P
 - [ ] Q
 - [ ] R
