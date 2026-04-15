@@ -22,5 +22,5 @@
 - [x] V - Violin
 - [x] W - Whale
 - [x] X - Xylophone
-- [ ] Y
+- [x] Y - Yak
 - [ ] Z

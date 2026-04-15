@@ -21,3 +21,4 @@ Umbrella
 Violin
 Whale
 Xylophone
+Yak
