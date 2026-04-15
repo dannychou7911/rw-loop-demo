@@ -16,7 +16,7 @@
 - [x] P - Penguin
 - [x] Q - Queen
 - [x] R - Rainbow
-- [ ] S
+- [x] S - Strawberry
 - [ ] T
 - [ ] U
 - [ ] V

@@ -15,3 +15,4 @@ Orange
 Penguin
 Queen
 Rainbow
+Strawberry
