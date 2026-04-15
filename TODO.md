@@ -7,7 +7,7 @@
 - [x] G - Giraffe
 - [x] H - House
 - [x] I - Ice
-- [ ] J
+- [x] J - Jellyfish
 - [ ] K
 - [ ] L
 - [ ] M
