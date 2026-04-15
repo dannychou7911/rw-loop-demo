@@ -14,7 +14,7 @@
 - [x] N - Nest
 - [x] O - Orange
 - [x] P - Penguin
-- [ ] Q
+- [x] Q - Queen
 - [ ] R
 - [ ] S
 - [ ] T
