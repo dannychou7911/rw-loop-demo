@@ -1,2 +1,4 @@
 Banana
 Cat
+Dog
+Elephant

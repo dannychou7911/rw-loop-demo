@@ -1,8 +1,8 @@
 - [x] A - Apple
 - [x] B - Banana
 - [x] C - Cat
-- [ ] D
-- [ ] E
+- [x] D - Dog
+- [x] E - Elephant
 - [ ] F
 - [ ] G
 - [ ] H
