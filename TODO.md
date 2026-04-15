@@ -5,7 +5,7 @@
 - [x] E - Elephant
 - [x] F - Fish
 - [x] G - Giraffe
-- [ ] H
+- [x] H - House
 - [ ] I
 - [ ] J
 - [ ] K
