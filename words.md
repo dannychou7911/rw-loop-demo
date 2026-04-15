@@ -7,3 +7,4 @@ Giraffe
 House
 Ice
 Jellyfish
+Kite

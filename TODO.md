@@ -8,7 +8,7 @@
 - [x] H - House
 - [x] I - Ice
 - [x] J - Jellyfish
-- [ ] K
+- [x] K - Kite
 - [ ] L
 - [ ] M
 - [ ] N
