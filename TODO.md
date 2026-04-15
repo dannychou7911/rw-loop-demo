@@ -1,6 +1,6 @@
 - [x] A - Apple
 - [x] B - Banana
-- [ ] C
+- [x] C - Cat
 - [ ] D
 - [ ] E
 - [ ] F
