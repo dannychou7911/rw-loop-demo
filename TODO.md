@@ -13,7 +13,7 @@
 - [x] M - Monkey
 - [x] N - Nest
 - [x] O - Orange
-- [ ] P
+- [x] P - Penguin
 - [ ] Q
 - [ ] R
 - [ ] S
