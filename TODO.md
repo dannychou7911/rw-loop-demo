@@ -20,7 +20,7 @@
 - [x] T - Tiger
 - [x] U - Umbrella
 - [x] V - Violin
-- [ ] W
+- [x] W - Whale
 - [ ] X
 - [ ] Y
 - [ ] Z

@@ -19,3 +19,4 @@ Strawberry
 Tiger
 Umbrella
 Violin
+Whale
