@@ -4,7 +4,7 @@
 - [x] D - Dog
 - [x] E - Elephant
 - [x] F - Fish
-- [ ] G
+- [x] G - Giraffe
 - [ ] H
 - [ ] I
 - [ ] J

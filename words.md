@@ -3,3 +3,4 @@ Cat
 Dog
 Elephant
 Fish
+Giraffe
