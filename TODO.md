@@ -9,7 +9,7 @@
 - [x] I - Ice
 - [x] J - Jellyfish
 - [x] K - Kite
-- [ ] L
+- [x] L - Lemon
 - [ ] M
 - [ ] N
 - [ ] O
