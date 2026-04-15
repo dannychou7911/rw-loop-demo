@@ -15,7 +15,7 @@
 - [x] O - Orange
 - [x] P - Penguin
 - [x] Q - Queen
-- [ ] R
+- [x] R - Rainbow
 - [ ] S
 - [ ] T
 - [ ] U
