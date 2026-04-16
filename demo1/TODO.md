@@ -1,0 +1,26 @@
+- [x] A - Anchor
+- [x] B - Breadcrumb
+- [x] C - Crescent
+- [x] D - Debris
+- [x] E - Ember
+- [x] F - Fabric
+- [x] G - Gesture
+- [x] H - Harmony
+- [x] I - Iris
+- [x] J - Juncture
+- [x] K - Kindle
+- [x] L - Loom
+- [x] M - Mosaic
+- [x] N - Nectar
+- [x] O - Otter
+- [x] P - Prism
+- [x] Q - Quartz
+- [x] R - Rogue
+- [x] S - Shimmer
+- [x] T - Tempest
+- [x] U - Umber
+- [x] V - Velvet
+- [x] W - Wander
+- [x] X - Xerox
+- [x] Y - Yacht
+- [ ] Z
