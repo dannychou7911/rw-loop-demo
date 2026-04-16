@@ -23,7 +23,7 @@
 
 ---
 
-## 兩種設計模式
+## 三種設計模式
 
 ### Pattern A：自主決策型（demo1）
 
@@ -133,15 +133,53 @@ done
 
 ---
 
-## 兩種模式怎麼選？
+### Pattern C：結構化任務型（demo2-ralph）
 
-| 面向 | Pattern A（自主決策） | Pattern B（嚴格約束） |
-|---|---|---|
-| 誰決定下一步 | Claude 讀 TODO.md 自己決定 | Bash 用迴圈索引決定 |
-| Prompt 大小 | 固定（永遠是 PROMPT.md） | 動態（會夾帶當前進度） |
-| Claude 的工作 | 讀 → 想 → 寫檔案 | 想 → 回傳一行字串 |
-| 容錯性 | 高（中斷後重跑會自動接續） | 中（要靠 bash 判斷已處理過哪些） |
-| 適合場景 | 步驟有依賴、需要判斷 | 任務可平行、產出格式固定 |
+由 `ralph-loop-builder` skill 產生的 **Ralph Loop Bundle**。Bash 用 `tasks.json` 管理任務狀態與依賴，Claude 執行任務後**自己回寫狀態**到 JSON。
+
+#### 檔案結構
+
+```
+demo2-ralph/
+├── run.sh          # 主迴圈腳本：讀 tasks.json、組 prompt、呼叫 Claude
+├── tasks.json      # 任務清單與狀態（結構化記憶）
+├── reset-task.sh   # 重設失敗任務為 pending
+├── run.log.md      # 人類可讀的詳細日誌
+├── run.log.jsonl   # 結構化事件日誌
+├── tasks.json.bak  # 自動備份
+├── progress.md     # 累積結果
+├── README.md       # 詳細使用說明
+└── CLAUDE.md       # Claude Code 操作指引
+```
+
+#### 運作流程
+
+1. `run.sh` 從 `tasks.json` 找下一個可執行任務（status=`pending` 且依賴都 `done`）
+2. 組裝 prompt（任務內容 + 上游依賴的 output）
+3. 呼叫 `claude -p`，Claude 執行任務並用 **Edit tool 回寫** `tasks.json` 的狀態
+4. Bash 驗證 JSON 完整性、寫日誌、迴圈至無可執行任務
+
+#### 特性
+
+- **任務狀態機**：`pending` → `in_progress` → `done` / `failed` / `blocked`
+- **依賴解析**：支援 `depends_on`，上游失敗時下游自動標為 `blocked`
+- **自動容錯**：崩潰後重跑會自動接續，JSON 被寫壞會從 `.bak` 復原
+- **結構化日誌**：`run.log.jsonl`（機器可讀）+ `run.log.md`（人類可讀）
+- **適合**：任務之間有依賴、需要容錯與進度追蹤、想要無人值守的正式批次執行
+
+---
+
+## 三種模式怎麼選？
+
+| 面向 | Pattern A（自主決策） | Pattern B（嚴格約束） | Pattern C（結構化任務） |
+|---|---|---|---|
+| 誰決定下一步 | Claude 讀 TODO.md 自己決定 | Bash 用迴圈索引決定 | Bash 依 tasks.json 依賴圖決定 |
+| Prompt 大小 | 固定（永遠是 PROMPT.md） | 動態（會夾帶當前進度） | 動態（任務 prompt + 上游 output） |
+| Claude 的工作 | 讀 → 想 → 寫檔案 | 想 → 回傳一行字串 | 執行任務 → 回寫 JSON 狀態 |
+| 狀態管理 | 純文字檔（TODO.md） | 無（bash 控制索引） | 結構化 JSON + 狀態機 |
+| 容錯性 | 高（中斷後重跑會自動接續） | 中（要靠 bash 判斷已處理過哪些） | 最高（自動復原、依賴阻擋、失敗重跑） |
+| 日誌紀錄 | 無 | 無 | 完整（jsonl + markdown） |
+| 適合場景 | 步驟有依賴、需要判斷 | 任務可平行、產出格式固定 | 正式批次、需要容錯與追蹤 |
 
 ---
 
@@ -163,7 +201,7 @@ demo2 明確要求「只輸出一行表格」，避免 Claude 寫一大堆解釋
 輸出小 = 之後若需要回讀也小。
 
 ### 4. 用便宜快速的模型跑迴圈
-兩個 demo 都用 `--model claude-haiku-4-5-20251001`：
+三個 demo 都預設用 `--model claude-haiku-4-5-20251001`：
 - 每輪呼叫單價低
 - 回應速度快
 - 適合做大量重複的小任務
@@ -191,19 +229,26 @@ trap "echo 'Stopped.'; exit" INT
 ## 怎麼跑？
 
 ```bash
-# Pattern A
+# Pattern A — 自主決策型
 cd demo1
 ./run.sh
 
-# Pattern B
+# Pattern B — 嚴格約束型
 cd demo2
 ./run_demo.sh
+
+# Pattern C — 結構化任務型（需先安裝 jq）
+cd demo2-ralph
+./run.sh
 ```
 
-跑完後分別檢視 `demo1/words.md`、`demo2/progress.md` 看累積結果。
+跑完後分別檢視 `demo1/words.md`、`demo2/progress.md`、`demo2-ralph/progress.md` 看累積結果。
+Pattern C 另可用 `jq` 查詢 `tasks.json` 或檢視 `run.log.md` 取得詳細執行紀錄。
 
 ---
 
 ## 延伸閱讀
 
-這個專案內也安裝了 `ralph-loop` plugin（見 `.claude/`），把同樣的概念封裝成 Claude Code 內建迴圈模式，可在互動 session 中啟動。但本 demo 的核心目的是展示**最原始的 shell 寫法**，不依賴任何 plugin 也能跑。
+- `demo2-ralph/` 的 bundle 可透過 `ralph-loop-builder` skill 自動產生，詳見 `demo2-ralph/README.md`
+- 這個專案內也安裝了 `ralph-loop` plugin（見 `.claude/`），把同樣的概念封裝成 Claude Code 內建迴圈模式，可在互動 session 中啟動
+- 本 demo 的核心目的是展示**最原始的 shell 寫法**，不依賴任何 plugin 也能跑
