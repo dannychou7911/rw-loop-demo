@@ -6,6 +6,8 @@
 這個概念有時被稱為 **Ralph Wiggum Loop**：
 > 不靠對話記憶，靠檔案系統當「外部記憶」。每一輪都是失憶的 Claude，從檔案讀進度、做一件事、把進度寫回檔案。
 
+![Ralph Loop Concept Infographic](nanobanana-output/restoreadd_the_corresponding_fol.png)
+
 ---
 
 ## 為什麼能避免 context 爆掉？
